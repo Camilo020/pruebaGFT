@@ -1,1 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+@theme {
+  --color-btg-primary: #003087;
+  --color-btg-accent: #ffb81c;
+  --color-btg-error: #dc2626;
+  --color-btg-success: #16a34a;
+
+  --font-sans: 'Inter', sans-serif;
+}
