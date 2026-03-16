@@ -89,11 +89,13 @@ describe('TransactionHistoryComponent', () => {
     expect(celdaFecha).toBeTruthy();
   });
 
-  it('formatearFecha produce el formato correcto', () => {
-    const comp = new TransactionHistoryComponent();
+  it('formatearFecha produce el formato correcto', async () => {
+    const { fixture } = await render(TransactionHistoryComponent, {
+      providers: [provideRouter([])],
+    });
+
+    const comp = fixture.componentInstance as unknown as { formatearFecha: (d: Date) => string };
     const fecha = new Date(2024, 0, 5, 9, 3, 7); // 05/01/2024 09:03:07
-    // Acceso via cast para testear método protegido
-    const resultado = (comp as unknown as { formatearFecha: (d: Date) => string }).formatearFecha(fecha);
-    expect(resultado).toBe('05/01/2024 09:03:07');
+    expect(comp.formatearFecha(fecha)).toBe('05/01/2024 09:03:07');
   });
 });
