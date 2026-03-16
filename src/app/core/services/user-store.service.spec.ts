@@ -8,6 +8,7 @@ const fondoEjemplo: FondoSuscrito = {
   fondoId: 1,
   nombre: 'FPV_BTG_PACTUAL_RECAUDADORA',
   montoMinimo: 75000,
+  montoInvertido: 75000,
   categoria: 'FPV',
   fechaSuscripcion: new Date(),
   metodoNotificacion: 'email',
@@ -82,7 +83,7 @@ describe('UserStore', () => {
 
   it('no permite saldo negativo: saldoDisponible >= 0 con múltiples fondos', () => {
     store.agregarSuscripcion(fondoEjemplo); // -75000 → 425000
-    store.agregarSuscripcion({ ...fondoEjemplo, fondoId: 3, montoMinimo: 50000 }); // -50000 → 375000
+    store.agregarSuscripcion({ ...fondoEjemplo, fondoId: 3, montoMinimo: 50000, montoInvertido: 50000 }); // -50000 → 375000
     expect(store.saldoDisponible()).toBeGreaterThanOrEqual(0);
   });
 });
