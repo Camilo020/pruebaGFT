@@ -12,6 +12,7 @@ export interface FondoSuscrito {
   fondoId: number;
   nombre: string;
   montoMinimo: number;
+  montoInvertido: number;
   categoria: CategoriaFondo;
   fechaSuscripcion: Date;
   metodoNotificacion: MetodoNotificacion;

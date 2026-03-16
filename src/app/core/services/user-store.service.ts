@@ -15,8 +15,9 @@ export class UserStore {
   readonly transacciones = this._transacciones.asReadonly();
 
   /** Saldo disponible calculado restando los fondos suscritos del saldo total */
+  /** Saldo disponible descontando el monto real invertido en cada fondo suscrito */
   readonly saldoDisponible = computed(() =>
-    this._fondosSuscritos().reduce((acc, f) => acc - f.montoMinimo, this._saldo()),
+    this._fondosSuscritos().reduce((acc, f) => acc - f.montoInvertido, this._saldo()),
   );
 
   /** Agrega una suscripcion a un fondo y registra la transaccion de apertura */
@@ -26,7 +27,7 @@ export class UserStore {
       fondoId: fondo.fondoId,
       nombreFondo: fondo.nombre,
       tipo: 'apertura',
-      monto: fondo.montoMinimo,
+      monto: fondo.montoInvertido,
       metodoNotificacion: fondo.metodoNotificacion,
     });
   }

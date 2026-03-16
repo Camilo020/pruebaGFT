@@ -6,7 +6,13 @@ import {
   signal,
   computed,
 } from '@angular/core';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  AbstractControl,
+  ValidatorFn,
+} from '@angular/forms';
 import { Fondo, MetodoNotificacion } from '../../../core/models/fund.model';
 import { FundsService } from '../../../core/services/funds.service';
 import { UserStore } from '../../../core/services/user-store.service';
@@ -46,8 +52,18 @@ export class FundsListComponent implements OnInit {
 
   protected readonly saldoDisponible = computed(() => this.userStore.saldoDisponible());
 
+  /** Monto real invertido del fondo seleccionado — usado en el modal de cancelacion */
+  protected readonly montoInvertidoDelFondo = computed(() => {
+    const fondo = this.fondoSeleccionado();
+    if (!fondo) return 0;
+    return (
+      this.userStore.fondosSuscritos().find((f) => f.fondoId === fondo.id)?.montoInvertido ?? 0
+    );
+  });
+
   protected readonly formularioSuscripcion = this.fb.group({
     metodoNotificacion: ['email' as MetodoNotificacion, Validators.required],
+    montoInversion: [0, [Validators.required, Validators.min(1)]],
   });
 
   ngOnInit(): void {
@@ -59,15 +75,18 @@ export class FundsListComponent implements OnInit {
   }
 
   protected abrirModalSuscripcion(fondo: Fondo): void {
-    const saldo = this.userStore.saldoDisponible();
-    if (saldo < fondo.montoMinimo) {
+    if (this.userStore.saldoDisponible() < fondo.montoMinimo) {
       this.notificationService.mostrarError(
         `No tiene saldo suficiente para vincularse al fondo ${fondo.nombre}`,
       );
       return;
     }
     this.fondoSeleccionado.set(fondo);
-    this.formularioSuscripcion.reset({ metodoNotificacion: 'email' });
+    const montoControl = this.formularioSuscripcion.get('montoInversion');
+    montoControl?.setValidators(this.validadoresMontoInversion(fondo.montoMinimo));
+    montoControl?.setValue(fondo.montoMinimo);
+    montoControl?.markAsUntouched();
+    this.formularioSuscripcion.get('metodoNotificacion')?.setValue('email');
     this.modalSuscripcionVisible.set(true);
   }
 
@@ -91,16 +110,17 @@ export class FundsListComponent implements OnInit {
     if (!fondo || this.formularioSuscripcion.invalid) return;
 
     const metodo = this.formularioSuscripcion.value.metodoNotificacion as MetodoNotificacion;
+    const monto = Number(this.formularioSuscripcion.value.montoInversion);
     this.procesando.set(true);
 
-    this.fundsService.suscribirFondo(fondo, metodo).subscribe({
+    this.fundsService.suscribirFondo(fondo, metodo, monto).subscribe({
       next: () => {
         this.procesando.set(false);
         this.cerrarModalSuscripcion();
         this.notificationService.mostrarExito(
           `Te suscribiste exitosamente al fondo ${fondo.nombre}`,
         );
-        this.logService.debug('Suscripción exitosa', { fondoId: fondo.id });
+        this.logService.debug('Suscripción exitosa', { fondoId: fondo.id, monto });
       },
       error: (err: unknown) => {
         this.procesando.set(false);
@@ -129,6 +149,20 @@ export class FundsListComponent implements OnInit {
         this.logService.error('Error al cancelar suscripción', err);
       },
     });
+  }
+
+  /** Validadores dinamicos para el campo montoInversion */
+  private validadoresMontoInversion(montoMinimo: number): ValidatorFn[] {
+    return [Validators.required, Validators.min(montoMinimo), this.validarMaximoSaldo()];
+  }
+
+  /** Validador que comprueba que el monto no supere el saldo disponible */
+  private validarMaximoSaldo(): ValidatorFn {
+    return (control: AbstractControl) => {
+      const valor = Number(control.value);
+      const saldo = this.userStore.saldoDisponible();
+      return valor > saldo ? { maxSaldo: { saldo, valor } } : null;
+    };
   }
 
   private cargarFondos(): void {

@@ -25,8 +25,8 @@ export class FundsService {
     return getFondosMock();
   }
 
-  /** Suscribe al usuario a un fondo y actualiza el estado en el store */
-  suscribirFondo(fondo: Fondo, metodo: MetodoNotificacion): Observable<SuscripcionResponse> {
+  /** Suscribe al usuario a un fondo con el monto real invertido y actualiza el store */
+  suscribirFondo(fondo: Fondo, metodo: MetodoNotificacion, monto: number): Observable<SuscripcionResponse> {
     return suscribirFondoMock(fondo.id).pipe(
       tap((respuesta) => {
         if (respuesta.success) {
@@ -34,6 +34,7 @@ export class FundsService {
             fondoId: fondo.id,
             nombre: fondo.nombre,
             montoMinimo: fondo.montoMinimo,
+            montoInvertido: monto,
             categoria: fondo.categoria,
             fechaSuscripcion: new Date(),
             metodoNotificacion: metodo,

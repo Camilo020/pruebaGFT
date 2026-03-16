@@ -66,14 +66,73 @@
       <div class="bg-blue-50 rounded-lg p-4">
         <p class="text-sm text-gray-500">Fondo</p>
         <p class="font-semibold text-gray-900 mt-0.5">{{ fondo.nombre }}</p>
-        <p class="text-sm text-gray-500 mt-2">Monto a invertir</p>
-        <p class="text-xl font-bold text-btg-primary mt-0.5">
-          {{ fondo.montoMinimo | currencyCop }}
-        </p>
       </div>
 
-      <!-- Selector de metodo de notificación -->
+      <!-- Selector de metodo de notificacion -->
       <form [formGroup]="formularioSuscripcion">
+        <!-- Campo monto a invertir -->
+        <div class="mb-4">
+          <label for="montoInversion" class="block text-sm font-medium text-gray-700 mb-1">
+            Monto a invertir
+          </label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-gray-400"
+              >COP $</span
+            >
+            <input
+              id="montoInversion"
+              type="number"
+              formControlName="montoInversion"
+              class="w-full pl-14 pr-4 py-2.5 border rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-btg-primary transition-colors"
+              [class]="
+                formularioSuscripcion.get('montoInversion')?.invalid &&
+                formularioSuscripcion.get('montoInversion')?.touched
+                  ? 'border-btg-error bg-red-50'
+                  : 'border-gray-300 bg-white'
+              "
+              [min]="fondo.montoMinimo"
+              step="1000"
+              aria-describedby="montoInversion-error montoInversion-hint"
+            />
+          </div>
+          <!-- minimo y saldo disponible -->
+          <p id="montoInversion-hint" class="text-xs text-gray-400 mt-1">
+            Mínimo {{ fondo.montoMinimo | currencyCop }} · Disponible
+            {{ saldoDisponible() | currencyCop }}
+          </p>
+          <!-- Mensajes de error -->
+          @let montoCtrl = formularioSuscripcion.get('montoInversion');
+          @if (montoCtrl?.invalid && montoCtrl?.touched) {
+            <p
+              id="montoInversion-error"
+              class="text-xs text-btg-error mt-1 flex items-center gap-1"
+              role="alert"
+            >
+              <svg
+                class="w-3.5 h-3.5 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                />
+              </svg>
+              @if (montoCtrl?.hasError('required')) {
+                El monto es requerido
+              } @else if (montoCtrl?.hasError('min')) {
+                El monto mínimo para este fondo es {{ fondo.montoMinimo | currencyCop }}
+              } @else if (montoCtrl?.hasError('maxSaldo')) {
+                Supera tu saldo disponible de {{ saldoDisponible() | currencyCop }}
+              }
+            </p>
+          }
+        </div>
+
         <fieldset>
           <legend class="text-sm font-medium text-gray-700 mb-3">Método de notificación</legend>
           <div class="flex flex-col gap-2">
@@ -147,8 +206,8 @@
         <p class="text-sm text-red-700">
           ¿Estás seguro de que deseas cancelar tu suscripción al fondo
           <strong>{{ fondo.nombre }}</strong
-          >? Se te devolverá <strong>{{ fondo.montoMinimo | currencyCop }}</strong> a tu saldo
-          disponible.
+          >? Se te devolverá <strong>{{ montoInvertidoDelFondo() | currencyCop }}</strong> a tu
+          saldo disponible.
         </p>
       </div>
 
