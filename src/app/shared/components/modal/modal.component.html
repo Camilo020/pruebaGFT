@@ -1,0 +1,30 @@
+@if (visible()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+    role="dialog"
+    [attr.aria-modal]="true"
+    [attr.aria-labelledby]="'modal-titulo'"
+    (click)="onBackdropClick($event)"
+  >
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <h2 id="modal-titulo" class="text-lg font-semibold text-gray-900">{{ titulo() }}</h2>
+        <button
+          type="button"
+          class="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+          (click)="onCerrar()"
+          aria-label="Cerrar modal"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <!-- Content -->
+      <div class="px-6 py-4">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+}

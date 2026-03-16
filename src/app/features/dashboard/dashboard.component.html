@@ -1,0 +1,130 @@
+<div class="min-h-screen bg-gray-50 py-8 px-4">
+  <div class="max-w-4xl mx-auto">
+    <!-- Bienvenida -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-btg-primary">Portal de Inversiones</h1>
+      <p class="text-gray-500 mt-1">Gestiona tus fondos de inversión BTG</p>
+    </div>
+
+    <!-- Tarjeta de saldo -->
+    <div class="bg-btg-primary rounded-2xl p-6 text-white mb-8 shadow-lg">
+      <p class="text-blue-200 text-sm font-medium uppercase tracking-wide">Saldo disponible</p>
+      <p class="text-4xl font-bold mt-1">{{ userStore.saldoDisponible() | currencyCop }}</p>
+      <p class="text-blue-200 text-xs mt-2">Saldo total: {{ userStore.saldo() | currencyCop }}</p>
+    </div>
+
+    <!-- Resumen -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+            <svg
+              class="w-5 h-5 text-btg-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-gray-900">{{ userStore.fondosSuscritos().length }}</p>
+            <p class="text-sm text-gray-500">Fondos suscritos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+            <svg
+              class="w-5 h-5 text-amber-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-gray-900">{{ userStore.transacciones().length }}</p>
+            <p class="text-sm text-gray-500">Transacciones</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acciones rapidas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <a
+        [routerLink]="rutas.FONDOS"
+        class="group bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md hover:border-btg-primary transition-all duration-200 block"
+        aria-label="Ir a fondos de inversión"
+      >
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-semibold text-gray-900 group-hover:text-btg-primary transition-colors">
+              Fondos disponibles
+            </h2>
+            <p class="text-sm text-gray-500 mt-1">Suscríbete a fondos de inversión</p>
+          </div>
+          <svg
+            class="w-5 h-5 text-gray-400 group-hover:text-btg-primary transition-colors"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </div>
+      </a>
+
+      <a
+        [routerLink]="rutas.HISTORIAL"
+        class="group bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md hover:border-btg-primary transition-all duration-200 block"
+        aria-label="Ir a historial de transacciones"
+      >
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-semibold text-gray-900 group-hover:text-btg-primary transition-colors">
+              Historial
+            </h2>
+            <p class="text-sm text-gray-500 mt-1">Revisa tus transacciones</p>
+          </div>
+          <svg
+            class="w-5 h-5 text-gray-400 group-hover:text-btg-primary transition-colors"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>

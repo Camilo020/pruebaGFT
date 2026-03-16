@@ -1,0 +1,11 @@
+<button
+  [type]="tipo()"
+  [disabled]="deshabilitado() || cargando()"
+  [class]="clasesBase()"
+  [attr.aria-disabled]="deshabilitado() || cargando()"
+>
+  @if (cargando()) {
+    <span class="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2" aria-hidden="true"></span>
+  }
+  <ng-content />
+</button>
