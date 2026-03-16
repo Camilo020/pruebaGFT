@@ -1,59 +1,61 @@
-# PruebaGFT
+# Manejo de Fondos — BTG Pactual
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.2.
+Aplicación web para gestionar fondos de inversión (FPV/FIC). Permite suscribirse a fondos, cancelar participaciones y consultar el historial de transacciones, todo contra mocks locales sin dependencia de backend.
 
-## Development server
+## Stack tecnológico
 
-To start a local development server, run:
+- Angular 21.2.0
+- TypeScript 5.9.2
+- Tailwind CSS 4.2
+- RxJS 7.8
+- Vitest 4.0 + Angular Testing Library 19
 
-```bash
-ng serve
-```
+## Requisitos previos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js >= 20
+- npm 11.9.0
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instrucciones de ejecución
 
 ```bash
-ng generate --help
+# Instalar dependencias
+npm install
+
+# Servidor de desarrollo (http://localhost:4200)
+npm start
+
+# Build de producción
+npm run build
+
+# Build en modo watch (desarrollo)
+npm run watch
+
+# Ejecutar tests unitarios
+npm test
 ```
 
-## Building
+## Estructura del proyecto
 
-To build the project run:
-
-```bash
-ng build
 ```
+src/
+├── app/
+│   ├── core/           # Modelos, servicios y constantes globales
+│   ├── features/       # Vistas principales: dashboard, fondos, historial
+│   └── shared/         # Componentes, pipes y utilidades reutilizables
+└── mocks/              # Handlers que simulan llamadas HTTP con delay
+    ├── data/           # Arrays de datos estáticos (fondos, usuario)
+    └── handlers/       # Observables con delay que simula el backend
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
+## Datos de prueba
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| ID  | Fondo                       | Monto mínimo | Categoría |
+| --- | --------------------------- | ------------ | --------- |
+| 1   | FPV_BTG_PACTUAL_RECAUDADORA | COP $75.000  | FPV       |
+| 2   | FPV_BTG_PACTUAL_ECOPETROL   | COP $125.000 | FPV       |
+| 3   | DEUDAPRIVADA                | COP $50.000  | FIC       |
+| 4   | FDO-ACCIONES                | COP $250.000 | FIC       |
+| 5   | FPV_BTG_PACTUAL_DINAMICA    | COP $100.000 | FPV       |
 
-```bash
-ng test
+Saldo inicial del usuario: **COP $500.000**
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
