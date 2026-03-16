@@ -42,7 +42,7 @@ describe('FundsService', () => {
     const store = TestBed.inject(UserStore);
     const fondo = MOCK_FUNDS[0]; // FPV_BTG_PACTUAL_RECAUDADORA
 
-    const respuesta = await firstValueFrom(service.suscribirFondo(fondo, 'email'));
+    const respuesta = await firstValueFrom(service.suscribirFondo(fondo, 'email', fondo.montoMinimo));
     expect(respuesta.success).toBe(true);
     expect(respuesta.fondoId).toBe(fondo.id);
     expect(store.estaSubscrito(fondo.id)).toBe(true);
@@ -52,7 +52,7 @@ describe('FundsService', () => {
     const store = TestBed.inject(UserStore);
     const fondo = MOCK_FUNDS[2]; // DEUDAPRIVADA
 
-    await firstValueFrom(service.suscribirFondo(fondo, 'sms'));
+    await firstValueFrom(service.suscribirFondo(fondo, 'sms', fondo.montoMinimo));
     expect(store.estaSubscrito(fondo.id)).toBe(true);
 
     const respuesta = await firstValueFrom(service.cancelarSuscripcion(fondo.id));
